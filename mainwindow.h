@@ -50,6 +50,7 @@ private:
     double capacidad_1=0 , tanq_aux1_level=0, caudal_salida_1=0, max_q_tanq1=0, caudal_1=0;
     double capacidad_2=0 , tanq_aux2_level=0, caudal_salida_2=0, max_q_tanq2=0, caudal_2=0;
     double caudal_paralelo=0, max_paralelo=0, caudal_tank1_tank2_enable=0;
+    double nivel_relativo=0;
 
 };
 #endif // MAINWINDOW_H

@@ -52,14 +52,22 @@ void MainWindow::tank_principal_max(){
 
         if (ok) {
             if(valor>0){
-            ui->tank_principal->setMaximum(valor);
-            capacidad_0 = valor;
 
-            ui->capacidad_tank_principal->setEnabled(false);
+                if(capacidad_0 > 0){
+                    nivel_relativo = tanq1_level / capacidad_0;
+                }
 
-            //habilito tanto el caudal del tanque principal como del caudal max de salida
-            ui->text_q_tank_principa->setEnabled(true);
-            ui->text_q_paralelo->setEnabled(true);
+                capacidad_0 = valor;
+                ui->tank_principal->setMaximum(valor);
+
+                tanq1_level = nivel_relativo * capacidad_0;
+
+                ui->tank_principal->setValue(tanq1_level);
+
+                //habilito tanto el caudal del tanque principal como del caudal max de salida
+                ui->text_q_tank_principa->setEnabled(true);
+                ui->text_q_paralelo->setEnabled(true);
+
             }else{
                 ui->text_alertas->setText("Capacidad incorrecta (<0)");
             }
@@ -191,13 +199,19 @@ void MainWindow::tank1_capacidad(){
 
     if(ok){
         if(valor>0){
-        ui->tank_1->setMaximum(valor);
-        capacidad_1 = valor;
+            if(capacidad_1>0){
+                nivel_relativo = tanq_aux1_level / capacidad_1;
+            }
 
-        ui->text_capacidad_tank1->setEnabled(false);
+            ui->tank_1->setMaximum(valor);
+            capacidad_1 = valor;
 
-        //habilito lineedit del caudal maximo de salida para el dial
-        ui->text_qmax_tank1->setEnabled(true);
+            tanq_aux1_level = capacidad_1 * nivel_relativo;
+
+            ui->tank_1->setValue(tanq_aux1_level);
+
+            //habilito lineedit del caudal maximo de salida para el dial
+            ui->text_qmax_tank1->setEnabled(true);
         }else{
             ui->text_alertas_2->setText("Capacidad incorrecta tanque_aux_1(<0)");
         }
@@ -238,10 +252,15 @@ void MainWindow::tank2_capacidad(){
 
     if(ok){
         if(valor>0){
+            if(capacidad_2>0){
+                nivel_relativo = tanq_aux2_level / capacidad_2;
+            }
             ui->tank_2->setMaximum(valor);
             capacidad_2 = valor;
 
-            ui->text_capacidad_tank2->setEnabled(false);
+            tanq_aux2_level = capacidad_2 * nivel_relativo;
+
+            ui->tank_2->setValue(tanq_aux2_level);
 
             //habilito tanto el caudal del tanque principal como del caudal max de salida
             ui->text_qmax_tank2->setEnabled(true);
